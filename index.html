@@ -94,7 +94,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="wrap">
     <img class="logo" src="img/logo.png" alt="The Land of Maybe — Hebe Tien" width="524" height="296">
     <h1>何樂音樂 《要去什麼地方》<br>演唱會周邊商品 員購</h1>
-    <p><b id="dl">截止：12/9（三）23:59</b><br>選好後按「送出」，截止前可隨時回來修改</p>
+    <p>選好品項後按「送出」，之後可隨時回來修改或取消</p>
     <svg class="deco" viewBox="0 0 92 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M10 22h72l-12 16H22z" fill="currentColor" fill-opacity=".25"/><path d="M46 22V6l14 12"/>
       <path d="M8 60q9-8 19 0t19 0 19 0 19 0"/><path d="M8 74q9-8 19 0t19 0 19 0 19 0"/>
@@ -206,7 +206,7 @@ const sizeHTML=id=>{const t=SIZE[id];if(!t)return'';return `<details class="sz">
 const MAX=99; // 每格數量上限（防打錯），總件數不限
 const DEADLINE=new Date('2026-12-09T23:59:59+08:00').getTime();
 P.forEach(p=>p.pimg='img/p/'+p.id+'.jpg');
-const closed=()=>Date.now()>DEADLINE;
+const closed=()=>false; // 不設截止
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>'NT$'+Math.round(n).toLocaleString('en-US');
